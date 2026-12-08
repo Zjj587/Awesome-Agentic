@@ -1,1 +1,74 @@
 # Awesome-Agentic
+
+阅读能够观察环境、调用工具、检验执行结果的机器人和视觉 agent 工作。目录保留论文原题，中文注释说明每项工作实际操作或评测了什么。
+
+[11 项机器人工作的逐篇阅读笔记](docs/robot-use-notes.md) · [三维感知、蒸馏与检测器索引](docs/perception.md)
+
+年份取首次可核验的预印本或项目公开年份，会议与期刊列使用发表年份。arXiv 预印本、作者技术报告、Findings 和软件工程按各自记录标注。代码列会说明作者占位仓库和依申请提供的实现。“仓库说明”链接到项目维护者的使用文档，“未核实”表示截至 2026-12-08 尚未查到相应的公开入口。
+
+## 近期机器人研究
+
+从操作策略和数据整理到空间记忆、执行接口和跨形态评测。
+
+| 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
+|---|---|---|---|---|---|
+| 2026 | **Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning**<br>27B 策略先用可验证的任务进度做强化学习，4B 学生学习成功轨迹后再做 RL。 | 技术报告 · arXiv | [2612.02557](https://arxiv.org/abs/2612.02557) | [GitHub](https://github.com/molinx-ai/Neso) | [项目页](https://molinx.com/research/neso/) |
+| 2026 | **X-Harness · Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents**<br>用同一套基准比较离线代码、失败触发的模型调用、全程在线调度。 | arXiv 预印本 | [2611.34778](https://arxiv.org/abs/2611.34778) | [GitHub](https://github.com/google-research/x-as-policies) | [项目页](https://google-research.github.io/x-as-policies/) |
+| 2026 | **Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates**<br>编码 agent 根据学生的开发集失误修订示范生成程序、训练数据和训练配方。 | arXiv 预印本 | [2612.06252](https://arxiv.org/abs/2612.06252) | [GitHub](https://github.com/XinyueZhuXY/agentic-data-curation) | [项目页](https://xinyuezhu.com/agentic-data-curation/) |
+| 2026 | **RoboUniverse-10K: Toward the Scaling Era of Agentic Robotics via Real-to-Sim Environments**<br>从视频重建可复位仿真任务，独立检查参考执行和评分器，分开训练环境与验证任务。 | arXiv 预印本 | [2611.31002](https://arxiv.org/abs/2611.31002) | [GitHub](https://github.com/Einsia/RoboUniverse-10K) | [项目页](https://lab.einsia.ai/robo-universe/) |
+| 2026 | **OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies**<br>编码 agent 从 ROS 2 读取原始观测并编写度量程序，文件工作区保存中间结果。 | arXiv 预印本 | [2610.02459](https://arxiv.org/abs/2610.02459) | [GitHub](https://github.com/terminalworld/OpenRUA) | [项目页](https://openrua.sh/) |
+| 2026 | **Contact Harness: Enabling VLM Agents to Perform Contact-Rich Manipulation**<br>技能把视觉、力与触觉观测转为对接触阶段的判断，底层柔顺控制调节动作。 | arXiv 预印本 | [2611.29377](https://arxiv.org/abs/2611.29377) | [GitHub](https://github.com/NTUMARS/Contact-Harness) | [项目页](https://ntumars.github.io/ContactHarness/) |
+| 2026 | **RoboWild: Can Frontier Models Generalize to Robot Use in the Wild?**<br>分开发布 Isaac Lab 环境和 agent harness，支持在相同场景中更换具身形态、接口与传感器。 | 作者技术报告 | [作者报告](https://huggingface.co/datasets/xlangai/RoboWild/blob/main/RoboWild.pdf)<br>arXiv 未核实 | [环境](https://github.com/xlang-ai/RoboWild) · [Harness](https://github.com/xlang-ai/RoboWild-Harness) | [项目页](https://robowild.xlang.ai/) |
+| 2026 | **EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments**<br>跨形态评测包含传感器、执行器及配置信息异常，单独报告应对扰动的结果。 | arXiv 预印本 | [2612.04362](https://arxiv.org/abs/2612.04362) | [GitHub](https://github.com/MirroS-Lab/EmbodiVerse) | [项目页](https://embodiverse.github.io/) |
+| 2026 | **LingBot-Navi · Scene-aware Navigation with Spatial Memory**<br>用带语义特征的三维点保存历史观测，重复访问时检索、定位，再复查可能已移动的目标。 | arXiv 预印本 | [2611.35914](https://arxiv.org/abs/2611.35914) | [GitHub](https://github.com/Robbyant/lingbot-navi) | [项目页](https://technology.robbyant.com/lingbot-navi) |
+| 2026 | **Envisioning Agentic Robotics: A New Era of Robotic Systems**<br>综述把目标推理、工具技能与实体控制分层，讨论独立验证和反应时间。 | 路线图 · arXiv | [2611.18359](https://arxiv.org/abs/2611.18359) | 不适用（路线图） | [项目页](https://grid-robotics-official.github.io/agentic-robotics-roadmap/) |
+| 2026 | **RoboHome: Whole-Home Simulation Scene and Data Generation for Embodied Long-Horizon Loco-Manipulation**<br>在真实户型中约束可通行性，以状态回滚和确定性回放校验长时程轨迹。 | arXiv 预印本 | [2611.37700](https://arxiv.org/abs/2611.37700) | [GitHub](https://github.com/Roboparty/RoboHome) | [项目页](https://roboparty.github.io/RoboHome/) |
+
+## 机器人策略、技能与执行反馈
+
+这些工作提供工具轨迹、技能验证、空间规划和小模型后训练的比较。
+
+| 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
+|---|---|---|---|---|---|
+| 2026 | **Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation**<br>把经过执行复验的解决步骤写成跨任务可复用技能。 | arXiv 预印本 | [2611.31098](https://arxiv.org/abs/2611.31098) | [GitHub](https://github.com/real2worlds2real/real2worlds2real) | [项目页](https://real2worlds2real.github.io/) |
+| 2026 | **RoboProbe / RoboDojo 评测 · An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond**<br>冻结 Astra 在多视角观测下控制机器人，并对同布局的示范条件做配对比较。 | arXiv 预印本 | [2609.24170](https://arxiv.org/abs/2609.24170) | [GitHub](https://github.com/RoboProbe/RoboProbe) | [项目页](https://roboprobe.org/blog/gpt-6-astra-eval/) |
+| 2026 | **RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies**<br>提供统一的操作任务、机器人设置与评分协议，支撑跨模型和仿真到真机的比较。 | arXiv 预印本 | [2607.04434](https://arxiv.org/abs/2607.04434) | [GitHub](https://github.com/RoboDojo-Benchmark/RoboDojo) | [项目页](https://robodojo-benchmark.com/) |
+| 2026 | **Fast-RUA: Post-Training a Real-Time Robot-Use Agent**<br>持续工具环境中，成功短轨迹的监督微调接续终局奖励 GRPO。 | arXiv 预印本 | [2612.06021](https://arxiv.org/abs/2612.06021) | [GitHub](https://github.com/roboterax/Fast-RUA) | [项目页](https://roboterax.github.io/Fast-RUA/) |
+| 2026 | **PEAR · Training Reasoning Models in Simulation to Natively Use Real Robots**<br>用仿真奖励训练开放模型直接预测末端目标，并评估跨任务、跨机器人迁移。 | arXiv 预印本 | [2611.18562](https://arxiv.org/abs/2611.18562) | [GitHub](https://github.com/mit-han-lab/pear) | [项目页](https://mit-han-lab.github.io/pear-blog/) |
+| 2026 | **PEAR-eLite**<br>上游 PEAR 的轻量实验工程，提供 SFT、逐 token 蒸馏和成功轨迹训练配方。 | 开源工程 | 未核实独立论文 | [GitHub](https://github.com/Robotic-Agent/PEAR-eLite) | [仓库说明](https://github.com/Robotic-Agent/PEAR-eLite#readme) |
+| 2026 | **ASPIRE: Agentic /Skills Discovery for Robotics**<br>独立的验证 agent 重做同一故障的修复，决定是否纳入技能库。 | arXiv 预印本 | [2607.00272](https://arxiv.org/abs/2607.00272) | [GitHub](https://github.com/NVlabs/ASPIRE) | [项目页](https://research.nvidia.com/labs/gear/aspire/) |
+| 2026 | **RobotUse: Allocating Computation, Context, and Decisions**<br>把视觉动作选择、子 agent 的上下文及可持久保存的执行经验分开比较。 | arXiv 预印本 | [2610.04929](https://arxiv.org/abs/2610.04929) | [GitHub](https://github.com/robotuse-team/RobotUse) | [项目页](https://robotuse-team.github.io/) |
+| 2023 | **Voyager: An Open-Ended Embodied Agent with Large Language Models**<br>在 Minecraft 中保存可执行技能，利用环境反馈与执行错误修订程序。 | [TMLR 2024](https://openreview.net/forum?id=P8E4Br72j3) | [2305.16291](https://arxiv.org/abs/2305.16291) | [GitHub](https://github.com/MineDojo/Voyager) | [项目页](https://voyager.minedojo.org/) |
+| 2023 | **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models**<br>将语言目标和视觉观测转为三维值图，供运动规划器求解。 | [CoRL 2023](https://proceedings.mlr.press/v229/huang23b.html) | [2307.05973](https://arxiv.org/abs/2307.05973) | [GitHub](https://github.com/huangwl18/VoxPoser) | [项目页](https://voxposer.github.io/) |
+| 2022 | **SayCan · Do As I Can, Not As I Say: Grounding Language in Robotic Affordances**<br>将语言模型的技能偏好与机器人实际可执行技能的价值估计结合。 | [CoRL 2022（论文集 2023）](https://proceedings.mlr.press/v205/ichter23a.html) | [2204.01691](https://arxiv.org/abs/2204.01691) | [GitHub](https://github.com/google-research/google-research/tree/master/saycan) | [项目页](https://say-can.github.io/) |
+
+## 视觉工具与指代定位
+
+可通过工具、新的观测或输出奖励检验感知推理。任务覆盖二维定位和三维指代。
+
+| 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
+|---|---|---|---|---|---|
+| 2026 | **OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory**<br>用任务工具、可读观测和多模态记忆支持冻结视觉语言模型。 | arXiv 预印本 | [2610.26860](https://arxiv.org/abs/2610.26860) | [GitHub](https://github.com/uclanlp/OpenVLHarness) | [项目页](https://openvlharness.github.io/) |
+| 2026 | **DetAS / DetAS-X · Detect in Any Scene: An Agentic Framework for Object Detection with Experience-Aware Reasoning**<br>依据图像质量和经验选择复原与检测专家，评估二维检测。 | arXiv 预印本 | [2605.31174](https://arxiv.org/abs/2605.31174) | 未核实公开实现 | [项目页](https://keio-csg.github.io/en/projects/detas/) |
+| 2026 | **AgentGrounder: Zero-Shot 3D Visual Pointcloud Grounding using Multimodal Language Models**<br>在三维候选表、几何关系和按需渲染之间切换，解决语言指代定位。 | arXiv 预印本 | [2605.25901](https://arxiv.org/abs/2605.25901) | [GitHub](https://github.com/be2rlab/AgentGrounder) | [项目页](https://be2rlab.github.io/AgentGrounder/) |
+| 2025 | **GroundingAgent · Connecting the Dots: Training-Free Visual Grounding via Agentic Reasoning**<br>分步产生并核对图像候选，输出指代表达对应的区域。 | [AAAI 2026](https://ojs.aaai.org/index.php/AAAI/article/view/37709) | [2511.19516](https://arxiv.org/abs/2511.19516) | [GitHub](https://github.com/loiqy/GroundingAgent) | [仓库说明](https://github.com/loiqy/GroundingAgent#readme) |
+| 2025 | **Rex-Omni · Detect Anything via Next Point Prediction**<br>把多种视觉定位任务统一为坐标序列预测，结合 SFT 与任务奖励。 | [CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Detect_Anything_via_Next_Point_Prediction_CVPR_2026_paper.html) | [2510.12798](https://arxiv.org/abs/2510.12798) | [GitHub](https://github.com/IDEA-Research/Rex-Omni) | [项目页](https://rex-omni.github.io/) |
+| 2025 | **Perception-R1（PR1） · Perception-R1: Pioneering Perception Policy with Reinforcement Learning**<br>用感知任务的匹配奖励训练策略，区分空间定位和文本输出。 | [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/880ee6e23b6ee548ebcccafe0ef0f513-Abstract-Conference.html) | [2504.07954](https://arxiv.org/abs/2504.07954) | [GitHub](https://github.com/linkangheng/PR1) | [仓库说明](https://github.com/linkangheng/PR1#readme) |
+| 2025 | **VisionReasoner: Unified Reasoning-Integrated Visual Perception via Reinforcement Learning**<br>在统一模型上对检测、计数和分割使用可验证的输出奖励。 | [ICLR 2026](https://openreview.net/forum?id=QoDOwjsbAq) | [2505.12081](https://arxiv.org/abs/2505.12081) | [GitHub](https://github.com/JIA-Lab-research/VisionReasoner) | [仓库说明](https://github.com/JIA-Lab-research/VisionReasoner#readme) |
+| 2025 | **VTool-R1: VLMs Learn to Think with Images via Reinforcement Learning on Multimodal Tool Use**<br>对图像工具调用和调用后观察进行强化学习。 | ICLR 2026 | [2505.19255](https://arxiv.org/abs/2505.19255) | [GitHub](https://github.com/VTOOL-R1/vtool-r1) | [项目页](https://vtool-r1.github.io/) |
+| 2025 | **SpaceTools / Toolshed · SpaceTools: Tool-Augmented Spatial Reasoning via Double Interactive RL**<br>视觉工具生成空间证据，工具宿主提供分布式推理与面向训练的接口。 | CVPR 2026 | [2512.04069](https://arxiv.org/abs/2512.04069) | [Toolshed](https://github.com/NVlabs/SpaceTools-Toolshed) · [论文代码](https://github.com/spacetools/SpaceTools) | [项目页](https://spacetools.github.io/) |
+
+## 策略学习、记忆与专家调用
+
+涵盖推理、网页操作、视觉工具和专家转交，各工作的指标对应其原任务。
+
+| 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
+|---|---|---|---|---|---|
+| 2026 | **Tool-to-Self: Internalizing Visual Tool Capabilities via Scaffolded Reinforcement Learning**<br>在训练中逐步撤去视觉工具支撑，将工具能力转移到模型参数。 | arXiv 预印本 | [2611.28564](https://arxiv.org/abs/2611.28564) | 未核实 | 未核实 |
+| 2026 | **RSI-OPD · Recursive Self-Improvement via On-Policy Distillation for Reasoning**<br>学生采样推理轨迹，教师利用特权信息做在线策略蒸馏。 | arXiv 预印本 | [2609.30652](https://arxiv.org/abs/2609.30652) | 未核实 | 未核实 |
+| 2026 | **ReSAIL: Mitigating Collapse in Iterative Agent Self-Distillation**<br>研究反复自蒸馏中的能力退化，并选择保留可用的监督。 | arXiv 预印本 | [2609.39306](https://arxiv.org/abs/2609.39306) | [GitHub](https://github.com/ShengjieJin/ReSAIL) | [项目页](https://shengjiejin.github.io/projects/resail/) |
+| 2024 | **Agent Workflow Memory**<br>从成功轨迹归纳工作流，在后续网页任务中检索并复用。 | [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html) | [2409.07429](https://arxiv.org/abs/2409.07429) | [GitHub](https://github.com/zorazrw/agent-workflow-memory) | [仓库说明](https://github.com/zorazrw/agent-workflow-memory#readme) |
+| 2024 | **RouteLLM: Learning to Route LLMs with Preference Data**<br>从比较偏好学习何时付出额外成本调用较强专家。 | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/file/5503a7c69d48a2f86fc00b3dc09de686-Paper-Conference.pdf) | [2406.18665](https://arxiv.org/abs/2406.18665) | [GitHub](https://github.com/lm-sys/RouteLLM) | [项目页](https://sky.cs.berkeley.edu/project/routellm/) |
+| 2020 | **Learning to Defer · Consistent Estimators for Learning to Defer to an Expert**<br>在分类损失中纳入向专家转交样本的代价与误差。 | [ICML 2020](https://proceedings.mlr.press/v119/mozannar20b.html) | [2006.01862](https://arxiv.org/abs/2006.01862) | [GitHub](https://github.com/clinicalml/learn-to-defer) | [仓库说明](https://github.com/clinicalml/learn-to-defer#readme) |
+
+三维框估计、像素与点云的对应、检测蒸馏，以及可用作专家的检测器另见[三维感知索引](docs/perception.md)。

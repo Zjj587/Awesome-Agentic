@@ -30,6 +30,8 @@
 
 | 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
 |---|---|---|---|---|---|
+| 2026 | **Cléo: From Robot-Use To Robot-Dev Agents**<br>Agent 在开发阶段搭建仿真、生成数据，并根据执行结果反复训练策略。部署到真机后由学到的策略实时控制。 | arXiv 预印本 | [2612.07934](https://arxiv.org/abs/2612.07934) | 未核实公开实现 | [作者项目页](https://cleo.blog/) |
+| 2026 | **Agentic RSR: Real-to-Sim-to-Real through Scene Reconstruction and Execution-Grounded Robot Policies**<br>从工作区视频恢复场景尺度，在 MuJoCo 中检验任务所需的交互，再用执行反馈把依赖物体真值位姿的策略改为使用视觉观测。 | arXiv 预印本 | [2610.10479](https://arxiv.org/abs/2610.10479) | [GitHub（部分复现材料待发布）](https://github.com/HY-LiYihan/agentic_rsr) | [项目页](https://agentic-rsr.github.io/) |
 | 2026 | **Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation**<br>把经过执行复验的解决步骤写成跨任务可复用技能。 | arXiv 预印本 | [2611.31098](https://arxiv.org/abs/2611.31098) | [GitHub](https://github.com/real2worlds2real/real2worlds2real) | [项目页](https://real2worlds2real.github.io/) |
 | 2026 | **RoboProbe / RoboDojo 评测 · An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond**<br>冻结 Astra 在多视角观测下控制机器人，并对同布局的示范条件做配对比较。 | arXiv 预印本 | [2609.24170](https://arxiv.org/abs/2609.24170) | [GitHub](https://github.com/RoboProbe/RoboProbe) | [项目页](https://roboprobe.org/blog/gpt-6-astra-eval/) |
 | 2026 | **RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies**<br>提供统一的操作任务、机器人设置与评分协议，支撑跨模型和仿真到真机的比较。 | arXiv 预印本 | [2607.04434](https://arxiv.org/abs/2607.04434) | [GitHub](https://github.com/RoboDojo-Benchmark/RoboDojo) | [项目页](https://robodojo-benchmark.com/) |

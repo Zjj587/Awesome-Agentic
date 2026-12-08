@@ -2,7 +2,7 @@
 
 阅读能够观察环境、调用工具、检验执行结果的机器人和视觉 agent 工作。目录保留论文原题，中文注释说明每项工作实际操作或评测了什么。
 
-[11 项机器人工作的逐篇阅读笔记](docs/robot-use-notes.md) · [三维感知、蒸馏与检测器索引](docs/perception.md)
+[机器人研究的对照阅读](docs/robot-use-notes.md) · [基础策略与三维检测纠偏](docs/robot-use-notes.md#从基础策略到检测纠偏) · [三维感知、蒸馏与检测器索引](docs/perception.md)
 
 年份取首次可核验的预印本或项目公开年份，会议与期刊列使用发表年份。arXiv 预印本、作者技术报告、Findings 和软件工程按各自记录标注。代码列会说明作者占位仓库和依申请提供的实现。“仓库说明”链接到项目维护者的使用文档，“未核实”表示截至 2026-12-08 尚未查到相应的公开入口。
 
@@ -31,17 +31,19 @@
 | 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
 |---|---|---|---|---|---|
 | 2026 | **Cléo: From Robot-Use To Robot-Dev Agents**<br>Agent 在开发阶段搭建仿真、生成数据，并根据执行结果反复训练策略。部署到真机后由学到的策略实时控制。 | arXiv 预印本 | [2612.07934](https://arxiv.org/abs/2612.07934) | 未核实公开实现 | [作者项目页](https://cleo.blog/) |
+| 2026 | **ENPIRE: Agentic Robot Policy Self-Improvement in the Real World**<br>真机环境负责复位和判定成败，编码 agent 根据执行记录修改策略或训练方法，再部署验证。 | [CoRL 2026](https://openreview.net/forum?id=0cK9Wf9Eeq) | [2606.19980](https://arxiv.org/abs/2606.19980) | [GitHub](https://github.com/NVlabs/ENPIRE) | [项目页](https://research.nvidia.com/labs/gear/enpire/) |
 | 2026 | **Agentic RSR: Real-to-Sim-to-Real through Scene Reconstruction and Execution-Grounded Robot Policies**<br>从工作区视频恢复场景尺度，在 MuJoCo 中检验任务所需的交互，再用执行反馈把依赖物体真值位姿的策略改为使用视觉观测。 | arXiv 预印本 | [2610.10479](https://arxiv.org/abs/2610.10479) | [GitHub（部分复现材料待发布）](https://github.com/HY-LiYihan/agentic_rsr) | [项目页](https://agentic-rsr.github.io/) |
-| 2026 | **Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation**<br>把经过执行复验的解决步骤写成跨任务可复用技能。 | arXiv 预印本 | [2611.31098](https://arxiv.org/abs/2611.31098) | [GitHub](https://github.com/real2worlds2real/real2worlds2real) | [项目页](https://real2worlds2real.github.io/) |
+| 2026 | **Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation**<br>用执行反馈修正仿真场景和策略，把验证过的步骤存为技能。拧螺母时，闭环策略按观测修正脚本给出的旋转动作。 | arXiv 预印本 | [2611.31098](https://arxiv.org/abs/2611.31098) | [GitHub（框架与示例，任务专用策略代码需自备）](https://github.com/real2worlds2real/real2worlds2real#scope-and-limits) | [项目页](https://real2worlds2real.github.io/) |
 | 2026 | **RoboProbe / RoboDojo 评测 · An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond**<br>冻结 Astra 在多视角观测下控制机器人，并对同布局的示范条件做配对比较。 | arXiv 预印本 | [2609.24170](https://arxiv.org/abs/2609.24170) | [GitHub](https://github.com/RoboProbe/RoboProbe) | [项目页](https://roboprobe.org/blog/gpt-6-astra-eval/) |
 | 2026 | **RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies**<br>提供统一的操作任务、机器人设置与评分协议，支撑跨模型和仿真到真机的比较。 | arXiv 预印本 | [2607.04434](https://arxiv.org/abs/2607.04434) | [GitHub](https://github.com/RoboDojo-Benchmark/RoboDojo) | [项目页](https://robodojo-benchmark.com/) |
 | 2026 | **Fast-RUA: Post-Training a Real-Time Robot-Use Agent**<br>持续工具环境中，成功短轨迹的监督微调接续终局奖励 GRPO。 | arXiv 预印本 | [2612.06021](https://arxiv.org/abs/2612.06021) | [GitHub](https://github.com/roboterax/Fast-RUA) | [项目页](https://roboterax.github.io/Fast-RUA/) |
 | 2026 | **PEAR · Training Reasoning Models in Simulation to Natively Use Real Robots**<br>用仿真奖励训练开放模型直接预测末端目标，并评估跨任务、跨机器人迁移。 | arXiv 预印本 | [2611.18562](https://arxiv.org/abs/2611.18562) | [GitHub](https://github.com/mit-han-lab/pear) | [项目页](https://mit-han-lab.github.io/pear-blog/) |
 | 2026 | **PEAR-eLite**<br>上游 PEAR 的轻量实验工程，提供 SFT、逐 token 蒸馏和成功轨迹训练配方。 | 开源工程 | 未核实独立论文 | [GitHub](https://github.com/Robotic-Agent/PEAR-eLite) | [仓库说明](https://github.com/Robotic-Agent/PEAR-eLite#readme) |
-| 2026 | **ASPIRE: Agentic /Skills Discovery for Robotics**<br>独立的验证 agent 重做同一故障的修复，决定是否纳入技能库。 | arXiv 预印本 | [2607.00272](https://arxiv.org/abs/2607.00272) | [GitHub](https://github.com/NVlabs/ASPIRE) | [项目页](https://research.nvidia.com/labs/gear/aspire/) |
+| 2026 | **ASPIRE: Agentic /Skills Discovery for Robotics**<br>从感知、规划和抓取的逐步执行记录定位故障。独立验证者复现程序修复后，系统将适用条件和修复步骤存为技能。 | CoRL 2026 Workshops · [Agentic Robotics](https://agentic-robotics-workshop.github.io/papers) · [CSIR](https://openreview.net/forum?id=l31QSeIQhu) | [2607.00272](https://arxiv.org/abs/2607.00272) | [GitHub](https://github.com/NVlabs/ASPIRE) | [项目页](https://research.nvidia.com/labs/gear/aspire/) |
 | 2026 | **RobotUse: Allocating Computation, Context, and Decisions**<br>把视觉动作选择、子 agent 的上下文及可持久保存的执行经验分开比较。 | arXiv 预印本 | [2610.04929](https://arxiv.org/abs/2610.04929) | [GitHub](https://github.com/robotuse-team/RobotUse) | [项目页](https://robotuse-team.github.io/) |
 | 2023 | **Voyager: An Open-Ended Embodied Agent with Large Language Models**<br>在 Minecraft 中保存可执行技能，利用环境反馈与执行错误修订程序。 | [TMLR 2024](https://openreview.net/forum?id=P8E4Br72j3) | [2305.16291](https://arxiv.org/abs/2305.16291) | [GitHub](https://github.com/MineDojo/Voyager) | [项目页](https://voyager.minedojo.org/) |
 | 2023 | **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models**<br>将语言目标和视觉观测转为三维值图，供运动规划器求解。 | [CoRL 2023](https://proceedings.mlr.press/v229/huang23b.html) | [2307.05973](https://arxiv.org/abs/2307.05973) | [GitHub](https://github.com/huangwl18/VoxPoser) | [项目页](https://voxposer.github.io/) |
+| 2022 | **Code as Policies: Language Model Programs for Embodied Control**<br>语言模型编写能读取感知输出、计算几何量、调用控制接口的程序，支持按观测分支和循环。 | [ICRA 2023](https://doi.org/10.1109/ICRA48891.2023.10160591) | [2209.07753](https://arxiv.org/abs/2209.07753) | [GitHub](https://github.com/google-research/google-research/tree/master/code_as_policies) | [项目页](https://code-as-policies.github.io/) |
 | 2022 | **SayCan · Do As I Can, Not As I Say: Grounding Language in Robotic Affordances**<br>将语言模型的技能偏好与机器人实际可执行技能的价值估计结合。 | [CoRL 2022（论文集 2023）](https://proceedings.mlr.press/v205/ichter23a.html) | [2204.01691](https://arxiv.org/abs/2204.01691) | [GitHub](https://github.com/google-research/google-research/tree/master/saycan) | [项目页](https://say-can.github.io/) |
 
 ## 视觉工具与指代定位
@@ -72,5 +74,6 @@
 | 2024 | **Agent Workflow Memory**<br>从成功轨迹归纳工作流，在后续网页任务中检索并复用。 | [ICML 2025](https://proceedings.mlr.press/v267/wang25bx.html) | [2409.07429](https://arxiv.org/abs/2409.07429) | [GitHub](https://github.com/zorazrw/agent-workflow-memory) | [仓库说明](https://github.com/zorazrw/agent-workflow-memory#readme) |
 | 2024 | **RouteLLM: Learning to Route LLMs with Preference Data**<br>从比较偏好学习何时付出额外成本调用较强专家。 | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/file/5503a7c69d48a2f86fc00b3dc09de686-Paper-Conference.pdf) | [2406.18665](https://arxiv.org/abs/2406.18665) | [GitHub](https://github.com/lm-sys/RouteLLM) | [项目页](https://sky.cs.berkeley.edu/project/routellm/) |
 | 2020 | **Learning to Defer · Consistent Estimators for Learning to Defer to an Expert**<br>在分类损失中纳入向专家转交样本的代价与误差。 | [ICML 2020](https://proceedings.mlr.press/v119/mozannar20b.html) | [2006.01862](https://arxiv.org/abs/2006.01862) | [GitHub](https://github.com/clinicalml/learn-to-defer) | [仓库说明](https://github.com/clinicalml/learn-to-defer#readme) |
+| 2010 | **DAgger · A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning**<br>让学生参与执行，请专家标注实际到达状态下应采取的动作，把新样本并入训练集后再训练学生。 | [AISTATS 2011](https://proceedings.mlr.press/v15/ross11a.html) | [1011.0686](https://arxiv.org/abs/1011.0686) | [imitation（第三方实现）](https://github.com/HumanCompatibleAI/imitation/blob/master/src/imitation/algorithms/dagger.py) | [第一作者研究页与演示](https://www.cs.cmu.edu/~sross1/research.html) |
 
 三维框估计、像素与点云的对应、检测蒸馏，以及可用作专家的检测器另见[三维感知索引](docs/perception.md)。

@@ -2,9 +2,9 @@
 
 阅读能够观察环境、调用工具、检验执行结果的机器人和视觉 agent 工作。目录保留论文原题，中文注释说明每项工作实际操作或评测了什么。
 
-[机器人研究的对照阅读](docs/robot-use-notes.md) · [基础策略与三维检测纠偏](docs/robot-use-notes.md#从基础策略到检测纠偏) · [三维感知、蒸馏与检测器索引](docs/perception.md)
+[机器人研究的对照阅读](docs/robot-use-notes.md) · [Robota-RSI 与近期 Harness 演化](docs/robot-use-notes.md#robota-rsi-与近期-harness-演化) · [基础策略与三维检测纠偏](docs/robot-use-notes.md#从基础策略到检测纠偏) · [三维感知、蒸馏与检测器索引](docs/perception.md)
 
-年份取首次可核验的预印本或项目公开年份，会议与期刊列使用发表年份。arXiv 预印本、作者技术报告、Findings 和软件工程按各自记录标注。代码列会说明作者占位仓库和依申请提供的实现。“仓库说明”链接到项目维护者的使用文档，“未核实”表示截至 2026-12-08 尚未查到相应的公开入口。
+年份取首次可核验的预印本或项目公开年份，会议与期刊列使用发表年份。arXiv 预印本、作者技术报告、Findings 和软件工程按各自记录标注。代码列会说明作者占位仓库和依申请提供的实现。“仓库说明”链接到项目维护者的使用文档，“未核实”表示截至最近一次核查尚未找到相应的公开入口。最新增补核查日期为 2026-12-10。
 
 ## 近期机器人研究
 
@@ -30,6 +30,15 @@
 
 | 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
 |---|---|---|---|---|---|
+| 2026 | **Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents**<br>冻结控制模型，跨任务学习通用策略和工具，将多步骤操作固化为原生技能，再用继承的工具适配目标任务。 | 技术报告 · arXiv（12 月 8 日） | [2612.13193](https://arxiv.org/abs/2612.13193) | [GitHub（作者预告两周后发布实现）](https://github.com/robota-ai/robota) | [项目页](https://robota-ai.github.io/robota-rsi/) · [原生工具表](https://robota-ai.github.io/robota-rsi/tools.html) |
+| 2026 | **STAGE · Stage by Stage: Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon Manipulation**<br>以独立阶段定义目标和完成条件，在同一阶段内切换 VLA 与代码执行器并保留策略上下文。 | arXiv 预印本（11 月 26 日） | [2611.35981](https://arxiv.org/abs/2611.35981) | [GitHub（评测代码与配置）](https://github.com/illimit3/stage-robotics) | [项目页](https://illimit3.github.io/stage-robotics/) |
+| 2026 | **Kinex: One Self-Improving Agent for Every Robot**<br>将设备、执行程序和技能分层，分别把交互经验沉淀为独立策略程序或供不同模型调用的技能库。 | 技术报告 · arXiv（12 月 8 日） | [2612.12448](https://arxiv.org/abs/2612.12448) | [GitHub](https://github.com/stacx-lab/kinex) | [项目页](https://kinex-agent.org/) |
+| 2026 | **R²SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents**<br>保持推理与策略模型权重固定，跨任务修订共享提示、Python 工具和执行设置，并测量未入选型任务上的迁移。 | arXiv 预印本（12 月 7 日） | [2612.11024](https://arxiv.org/abs/2612.11024) | 未核实对应本版实现 | [较早的系统预览](https://r2si.worldscape.io/) |
+| 2026 | **Social Harness: Continual Self-Improvement for Robot Social Intelligence**<br>记录真实人机交互，用相同历史感知输入回放原版与修改后的 harness，再评估交互行为。 | arXiv 预印本（12 月 5 日） | [2612.08766](https://arxiv.org/abs/2612.08766) | 未核实 | 未核实 |
+| 2026 | **LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts**<br>利用成功轨迹监督策略，并从同组及上一轮结果构造相对学习信号，再部署策略收集下一轮经验。 | arXiv 预印本（12 月 3 日） | [2612.06147](https://arxiv.org/abs/2612.06147) | [GitHub](https://github.com/BofangJia/LoopEngine) | [项目页](https://bofangjia.github.io/LoopEngine/) |
+| 2026 | **Grounded Recursive Self-Improvement of Robot Agents**<br>以测量证据修订冻结模型的操作规则，在留出任务上配对检验，同时检验改进程序自身的变化与安全约束。 | arXiv 预印本（11 月 29 日，12 月 2 日 v2 更名） | [2611.39595](https://arxiv.org/abs/2611.39595v2) | [作者所列仓库（本次无法访问核验）](https://github.com/Fibonaccirabbit/GroundedRSI) | 未核实 |
+| 2026 | **RoboEvo²: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution**<br>用策略失败指导代码技能搜索，将经核验的修复轨迹和同初态偏好对用于策略学习，再以新策略的失败指导下一轮。 | arXiv 预印本（11 月 25 日） | [2611.34675](https://arxiv.org/abs/2611.34675) | [GitHub（部分配套运行资源待发布）](https://github.com/kaiknower/RoboEvo2) | [作者项目地址](https://kaiknower.github.io/RoboEvo2/) |
+| 2026 | **Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation**<br>Actor 执行任务，Reflector 根据观测和结果定位失败，把修订后的操作经验保存在跨任务记忆中。 | arXiv 预印本（11 月 20 日） | [2611.27689](https://arxiv.org/abs/2611.27689) | 未核实 | [项目页](https://embodied-harness.github.io/) |
 | 2026 | **Cléo: From Robot-Use To Robot-Dev Agents**<br>Agent 在开发阶段搭建仿真、生成数据，并根据执行结果反复训练策略。部署到真机后由学到的策略实时控制。 | arXiv 预印本 | [2612.07934](https://arxiv.org/abs/2612.07934) | 未核实公开实现 | [作者项目页](https://cleo.blog/) |
 | 2026 | **ENPIRE: Agentic Robot Policy Self-Improvement in the Real World**<br>真机环境负责复位和判定成败，编码 agent 根据执行记录修改策略或训练方法，再部署验证。 | [CoRL 2026](https://openreview.net/forum?id=0cK9Wf9Eeq) | [2606.19980](https://arxiv.org/abs/2606.19980) | [GitHub](https://github.com/NVlabs/ENPIRE) | [项目页](https://research.nvidia.com/labs/gear/enpire/) |
 | 2026 | **Agentic RSR: Real-to-Sim-to-Real through Scene Reconstruction and Execution-Grounded Robot Policies**<br>从工作区视频恢复场景尺度，在 MuJoCo 中检验任务所需的交互，再用执行反馈把依赖物体真值位姿的策略改为使用视觉观测。 | arXiv 预印本 | [2610.10479](https://arxiv.org/abs/2610.10479) | [GitHub（部分复现材料待发布）](https://github.com/HY-LiYihan/agentic_rsr) | [项目页](https://agentic-rsr.github.io/) |
@@ -49,6 +58,8 @@
 ## 视觉工具与指代定位
 
 可通过工具、新的观测或输出奖励检验感知推理。任务覆盖二维定位和三维指代。
+
+视觉工具与 harness 联合改进的实例 Seg-RSI 见[空间理解与分割索引](docs/perception.md#空间理解分割与三维框)。
 
 | 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
 |---|---|---|---|---|---|

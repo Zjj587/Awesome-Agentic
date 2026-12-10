@@ -10,6 +10,7 @@
 
 | 年份 | 工作与方法 | 发表 / 发布 | arXiv / 论文 | 代码 | 项目页 |
 |---|---|---|---|---|---|
+| 2026 | **Seg-RSI: Harness-Tool Co-Evolution for Reasoning Segmentation**<br>固定 VLM，依据交互轨迹修改执行 harness，以新 harness 产生的合格空间提示和真值掩码训练 SAM2 解码器，并按开发集结果选择版本。 | arXiv 预印本（12 月 3 日） | [2612.05647](https://arxiv.org/abs/2612.05647) | 未核实 | 未核实 |
 | 2026 | **RefineAny3D: Depth Refinement as Semantic Alignment for Monocular 3D Detection**<br>对单目三维框渲染多个深度假设，用带标注扰动训练语义对齐判断。 | NeurIPS 2026（已接收） | [2608.09147](https://arxiv.org/abs/2608.09147) | [GitHub](https://github.com/AlanZhangCS/RefineAny3D) | [项目页](https://alanzhangcs.github.io/RefineAny3D-Page/) |
 | 2026 | **Open-vocabulary 3D object detection with promptable segmentation**<br>用多视角 SAM 3 的支持、冲突或缺失证据重新给 LiDAR 候选打分。 | arXiv 预印本 | [2609.19358](https://arxiv.org/abs/2609.19358) | 按作者说明可索取 | 未核实 |
 | 2026 | **AutoReg3D · On the Feasibility and Opportunity of Autoregressive 3D Object Detection**<br>将点云的三维目标集序列化，比较监督训练与基于框的奖励。 | [CVPR 2026 Findings](https://doi.org/10.1109/CVPRF71909.2026.00117) | [2603.07985](https://arxiv.org/abs/2603.07985) | [GitHub](https://github.com/tzmhuang/AutoReg3D) | [项目页](https://tzmhuang.github.io/autoreg3d/) |

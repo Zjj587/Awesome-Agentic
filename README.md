@@ -6,6 +6,44 @@
 
 年份取首次可核验的预印本或项目公开年份，会议与期刊列使用发表年份。arXiv 预印本、作者技术报告、Findings 和软件工程按各自记录标注。代码列会说明作者占位仓库和依申请提供的实现。“仓库说明”链接到项目维护者的使用文档，“未核实”表示截至最近一次核查尚未找到相应的公开入口。最新增补核查日期为 2026-12-10。
 
+## 按工程职责找论文
+
+[COH · 观测](#coh) · [ASC · 技能](#asc) · [VCH · 校验](#vch) · [RA · 运行时分配](#ra)
+
+从你想改进的环节开始读。同一项工作可以有多个入口，例如 ASPIRE 的执行者写下修复步骤，验证者另行复现，再决定是否收录。
+
+### COH
+
+**Context & Observation Harness · 感知与上下文压缩**。模型作决定前能看到哪些证据，这些证据来自哪里？
+
+- 从 ROS 2 读取传感器观测，由编码 agent 编写程序测量物体位置。[OpenRUA](https://openrua.sh/)
+- 将带语义的三维点存入空间记忆，回到旧位置时用当前观测复查目标。[LingBot-Navi](https://technology.robbyant.com/lingbot-navi)
+- 用视觉语言模型给出空间提示，由分割工具返回候选掩码和质量分，供后续判断与细化。[Seg-RSI](https://arxiv.org/abs/2612.05647)
+
+### ASC
+
+**Action & Skill Consolidation · 动作与工具固化**。哪些动作值得封成技能，下次执行时能直接复用？
+
+- 把搬运、结果检查和有限重试封进 `carry`。需要看腕部图像判断物体朝向时，`stand_up` 会把决定交回模型。[Robota-RSI 图 4–5](https://arxiv.org/html/2612.13193v1#S2) · [原生工具表](https://robota-ai.github.io/robota-rsi/tools.html)
+- 将感知与控制写成能按观测分支的程序，再对读如何把成功程序存入技能库，供新任务检索和组合。[Code as Policies](https://code-as-policies.github.io/) · [Voyager](https://voyager.minedojo.org/)
+- 从一次执行失败中提取修复步骤，记录它适用的条件，供后续执行者调用。[ASPIRE](https://research.nvidia.com/labs/gear/aspire/)
+
+### VCH
+
+**Verifier & Critic Harness · 校验与失败归因**。哪一步出了错，什么独立证据能说明修复有效？
+
+- 让独立验证者只按技能提案重做修复，通过之后才将其收录。[ASPIRE 验证协议](https://arxiv.org/html/2607.00272)
+- 在真机执行后判定任务成败，把结果和日志交给开发 agent 修改下一版策略。[ENPIRE](https://research.nvidia.com/labs/gear/enpire/)
+- 生成仿真任务后复位并重放参考程序，同时独立检查评分器本身能否可靠区分成功与失败。[RoboUniverse-10K](https://lab.einsia.ai/robo-universe/)
+
+### RA
+
+**Runtime Allocation · 动静切换与算力分配**。什么时候沿用已有程序，什么时候把下一步交给模型或另一个执行器？
+
+- 全程运行既有代码、故障时唤起模型、每个子目标都调用模型，三种方式在同一基准上比较。[X-Harness](https://google-research.github.io/x-as-policies/)
+- 在同一个操作阶段内切换视觉语言动作策略和代码执行器，交接时保留该阶段的上下文。[STAGE](https://arxiv.org/abs/2611.35981)
+- 根据训练时收集的偏好为查询选择模型，比较不同预算下的回答质量与调用成本。[RouteLLM](https://arxiv.org/abs/2406.18665)
+
 ## 近期机器人研究
 
 从操作策略和数据整理到空间记忆、执行接口和跨形态评测。
